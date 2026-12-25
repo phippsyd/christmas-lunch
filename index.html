@@ -51,7 +51,7 @@ summary:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-r
 .bar i{display:block;height:100%;border-radius:6px;background:var(--gold)}
 </style>
 <main><section class="in"><h2>Find your dish</h2>
-<p style="color:var(--soft);margin-top:6px">In the order they go in. Tap a dish for the full breakdown. Each bar runs from 1:00pm to 2:30pm.</p><div id="dishes"></div></section>
+<p style="color:var(--soft);margin-top:6px">In the order they go in. Tap a dish for the full breakdown. Each bar runs from 12:45pm to 2:30pm.</p><div id="dishes"></div></section>
 
 <style>
 .steps{background:#ffffff12}
@@ -70,44 +70,45 @@ const f=m=>(Math.floor(m/60)+11)%12+1+':'+String(m%60).padStart(2,'0');
 const T=t=>{const [h,m]=t.split(':').map(Number);return (h<11?h+12:h)*60+m};
 // detailed breakdown for each dish or job
 const how={
-potatoes:[['11:30','Start peeling. Get two people on it if you can. Drop the peeled potatoes into a big bowl of cold water.'],['12:00','Cut into even, chunky pieces so they cook at the same rate.'],['12:20','Into a large pan, cover with cold salted water and bring to the boil.'],['12:35','Simmer for about 10 mins, until the edges are soft but the middle is still firm.'],['12:45','Drain well, shake the pan to rough up the edges, then leave to steam dry.'],['12:55','Put the roasting tray in the oven with vegetable oil in it.'],['1:05','Carefully add the potatoes to the hot oil, in one layer. Turn to coat. Top shelf.'],['1:45','Turn them over.'],['2:10','Check the colour. If they look pale, turn the oven up.'],['2:25','Out, sprinkle with salt and serve.']],
+potatoes:[['11:30','Start peeling. Get two people on it if you can. Drop the peeled potatoes into a big bowl of cold water.'],['12:00','Cut into even, chunky pieces so they cook at the same rate.'],['12:10','Split between two large pans of salted water and bring to the boil.'],['12:25','Once boiling, simmer for about 10 mins, until the edges are soft but the middle is still firm.'],['12:35','Drain well, shake the pans to rough up the edges, then leave to steam dry.'],['12:45','Put two roasting trays in the oven with vegetable oil in them.'],['12:55','Carefully add the potatoes to the hot oil, in one layer on each tray. Turn to coat. Top and middle shelves.'],['1:45','Turn them over, and swap the two trays between shelves.'],['2:10','Check the colour. If they look pale, turn the oven up.'],['2:25','Out, sprinkle with salt and serve.']],
 quorn:[['12:50','Read the pack and take off any wrapping it says to remove.'],['12:55','Preheat the small air fryer.'],['1:00','Quorn roast in.'],['1:30','Check it. If the outside is browning too fast, cover it loosely with foil, tucked in well.'],['1:50','Check it is hot all the way through.'],['1:55','Out, wrap in foil and leave to rest.'],['2:20','Slice on the veggie board.']],
 chicken:[['1:05','Pat dry, then oil and season. Wash your hands.'],['1:10','Preheat Ninja drawer 1.'],['1:15','Chicken in.'],['1:35','Check it, and turn it if the top is browning fast.'],['1:50','Check the thickest part: 75°C, or piping hot with no pink and clear juices. Give it longer if it needs it.'],['1:55','Out, wrap in foil and leave to rest.'],['2:20','Carve on the meat board.']],
-stuffing:[['1:30','Press into a greased oven dish.'],['1:45','Into the oven, bottom shelf.'],['2:10','Check the top. If it needs browning, swap the middle and bottom shelves.'],['2:20','Check the middle is piping hot with no pink.'],['2:25','Out and serve.']],
+stuffing:[['1:30','Press into a greased oven dish.'],['1:45','Into the oven, bottom shelf.'],['2:10','Check the top. If it needs browning, swap the bottom and middle shelves.'],['2:20','Check the middle is piping hot with no pink.'],['2:25','Out and serve.']],
 carrots:[['12:00','Peel, then cut into even batons. Cover and set aside.'],['1:35','Toss in a little oil, salt and pepper.'],['1:45','Into Ninja drawer 2.'],['2:05','Give the drawer a good shake.'],['2:20','Check they are soft in the middle and golden at the edges.'],['2:25','Out and serve.']],
-cauli:[['1:30','Take it out of the fridge and remove any lid or film.'],['1:50','Into the oven, middle shelf.'],['2:10','Check the top. If it needs browning, swap the middle and bottom shelves.'],['2:20','Check it is bubbling and hot in the middle.'],['2:25','Out and serve. The dish will be very hot.']],
-vegstuffing:[['1:40','Press into its own greased dish, using a clean spoon.'],['1:55','Into the oven, bottom shelf, next to the meat stuffing.'],['2:10','Check the top. If it needs browning, swap the middle and bottom shelves.'],['2:20','Check it is hot in the middle.'],['2:25','Out and serve with its own spoon.']],
+cauli:[['1:30','Take it out of the fridge and remove any lid or film.'],['1:50','Into the oven, bottom shelf, next to the meat stuffing.'],['2:10','Check the top. If it needs browning, swap the bottom and middle shelves.'],['2:20','Check it is bubbling and hot in the middle.'],['2:25','Out and serve. The dish will be very hot.']],
+vegstuffing:[['1:40','Press into its own greased dish, using a clean spoon.'],['1:55','Into the oven, bottom shelf, with the other dishes. No room? Put it in the small air fryer instead, in a small dish that fits, and add the veggie pigs in blankets around it at 2:10.'],['2:10','Check the top. If it needs browning, swap the bottom and middle shelves.'],['2:20','Check it is hot in the middle.'],['2:25','Out and serve with its own spoon.']],
 pigs:[['1:55','Once the chicken is out, carefully tip away any fat in Ninja drawer 1.'],['2:00','Pigs in blankets in, in one layer.'],['2:12','Turn or shake them.'],['2:22','Check one: piping hot, no pink, crisp bacon.'],['2:25','Out and serve.']],
 vegpigs:[['1:55','Quorn roast comes out, so the small air fryer is free.'],['2:10','Veggie pigs in blankets in, in one layer.'],['2:18','Turn or shake them.'],['2:23','Check they are hot in the middle.'],['2:25','Out and serve on their own plate.']],
 sprouts:[['2:10','Get a pan ready for the sprouts and another for the gravy. Boil the kettle.'],['2:15','Sprouts on to reheat with a knob of butter. Start the gravy.'],['2:20','Stir both. Add a splash of water if the sprouts are catching.'],['2:25','Sprouts steaming hot, gravy into jugs. Keep meat and veggie gravy separate.']],
-oven:[['12:45','Set three shelves with room for the potatoes at the top. Preheat to 200°C, or 180°C fan.'],['12:55','Potato tray and oil in.'],['1:05','Potatoes in, top shelf.'],['1:45','Meat stuffing in, bottom shelf.'],['1:50','Cauliflower cheese in, middle shelf.'],['1:55','Veggie stuffing in, bottom shelf.'],['2:10','Check everything. Turn up if pale, swap the lower shelves if needed.'],['2:25','Everything out.']],
+oven:[['12:30','Set three shelves: top and middle for potatoes, bottom for everything else. Preheat to 200°C, or 180°C fan.'],['12:45','Two potato trays and oil in.'],['12:55','Potatoes in, top and middle shelves.'],['1:45','Turn the potatoes and swap their trays. Meat stuffing in, bottom shelf.'],['1:50','Cauliflower cheese in, bottom shelf.'],['1:55','Veggie stuffing in, bottom shelf.'],['2:10','Check everything. If the bottom shelf needs browning, swap it with the middle shelf.'],['2:25','Everything out.']],
 carve:[['2:18','Get out two boards and two knives, one set for meat and one for veggie.'],['2:20','Slice the Quorn roast and carve the chicken.'],['2:25','Onto separate plates, and cover with the foil until everyone sits down.']],
 serve:[['2:20','Serving dishes, spoons and heatproof mats out.'],['2:25','Air fryers first, then the oven. Potatoes last so they stay crisp.'],['2:28','Gravy and sauces to the table.'],['2:30','Eat.']]};
 const bd=k=>`<dl class="bd">${how[k].map(([t,x])=>`<dt>${t}</dt><dd>${x}</dd>`).join('')}</dl>`;
 const dishes=[
+['Roast potatoes','potatoes','Oven','Two trays, top and middle shelves','12:55','2:25'],
 ['Quorn roast','quorn','Small air fryer','Then rest in foil until 2:20','1:00','1:55'],
-['Roast potatoes','potatoes','Oven','Top shelf. Start peeling at 11:30','1:05','2:25'],
 ['Chicken breast joint','chicken','Ninja, drawer 1','Then rest in foil until 2:20','1:15','1:55'],
 ['Meat stuffing','stuffing','Oven','Bottom shelf','1:45','2:25'],
 ['Carrots and parsnips','carrots','Ninja, drawer 2','Shake at 2:05','1:45','2:25'],
-['Cauliflower cheese','cauli','Oven','Middle shelf','1:50','2:25'],
-['Veggie stuffing','vegstuffing','Oven','Bottom shelf, next to the meat stuffing','1:55','2:25'],
+['Cauliflower cheese','cauli','Oven','Bottom shelf','1:50','2:25'],
+['Veggie stuffing','vegstuffing','Oven','Bottom shelf, or the small air fryer if there is no room','1:55','2:25'],
 ['Pigs in blankets','pigs','Ninja, drawer 1','Goes in once the chicken is out','2:00','2:25'],
 ['Veggie pigs in blankets','vegpigs','Small air fryer','Goes in after the Quorn roast','2:10','2:25'],
 ['Sprouts','sprouts','Hob or microwave','Reheat. Make the gravy at the same time','2:15','2:25']];
-document.getElementById('dishes').innerHTML=dishes.map(([n,k,p,w,a,b])=>`<details class="dish"><summary><div class="top"><b>${n}</b><span>In ${a}, out ${b}</span></div><p><strong>${p}.</strong> ${w}. ${T(b)-T(a)} mins.</p><div class="bar"><i style="margin-left:${(T(a)-780)/.9}%;width:${(T(b)-T(a))/.9}%"></i></div></summary>${bd(k)}</details>`).join('');
+document.getElementById('dishes').innerHTML=dishes.map(([n,k,p,w,a,b])=>`<details class="dish"><summary><div class="top"><b>${n}</b><span>In ${a}, out ${b}</span></div><p><strong>${p}.</strong> ${w}. ${T(b)-T(a)} mins.</p><div class="bar"><i style="margin-left:${(T(a)-765)/1.05}%;width:${(T(b)-T(a))/1.05}%"></i></div></summary>${bd(k)}</details>`).join('');
 const steps=[
 ['11:30',['Start peeling the potatoes','potatoes']],
 ['12:00',['Cut up the potatoes','potatoes'],['Peel and chop the carrots and parsnips','carrots']],
-['12:20',['Potatoes on to boil','potatoes']],
-['12:35',['Potatoes boiling: simmer for 10 mins','potatoes']],
-['12:45',['Drain the potatoes and steam dry','potatoes'],['Set the oven shelves and preheat','oven']],
-['12:55',['Potato tray and oil into the oven','potatoes']],
+['12:10',['Potatoes on to boil, in two pans','potatoes']],
+['12:25',['Potatoes boiling: simmer for 10 mins','potatoes']],
+['12:30',['Set the oven shelves and preheat','oven']],
+['12:35',['Drain the potatoes and steam dry','potatoes']],
+['12:45',['Two potato trays and oil into the oven','potatoes']],
+['12:55',['Potatoes into the oven, top and middle shelves','potatoes']],
 ['1:00',['Quorn roast into the small air fryer','quorn']],
-['1:05',['Potatoes into the oven, top shelf','potatoes']],
 ['1:15',['Chicken into Ninja drawer 1','chicken']],
-['1:45',['Meat stuffing into the oven, bottom shelf','stuffing'],['Turn the potatoes','potatoes'],['Carrots and parsnips into Ninja drawer 2','carrots']],
-['1:50',['Cauliflower cheese into the oven, middle shelf','cauli']],
+['1:45',['Meat stuffing into the oven, bottom shelf','stuffing'],['Turn the potatoes and swap their trays','potatoes'],['Carrots and parsnips into Ninja drawer 2','carrots']],
+['1:50',['Cauliflower cheese into the oven, bottom shelf','cauli']],
 ['1:55',['Veggie stuffing into the oven, bottom shelf','vegstuffing'],['Chicken out, wrap in foil','chicken'],['Quorn roast out, wrap in foil','quorn']],
 ['2:00',['Pigs in blankets into Ninja drawer 1','pigs']],
 ['2:05',['Shake the carrots and parsnips','carrots']],
