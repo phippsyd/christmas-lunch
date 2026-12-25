@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>Christmas lunch plan</title>
-<meta name="claude:search" content="A Christmas lunch cooking schedule for a 2:30pm meal. Shows which dish goes in the oven, Ninja or small air fryer, when it goes in and comes out, and a step-by-step timeline that highlights the next job. Red and gold, made for phones. Also a Christmas dinner timer or cooking rota.">
+<meta name="claude:search" content="A Christmas lunch cooking schedule for a 2:30pm meal. Shows which dish goes in the oven, Ninja or small air fryer, when it goes in and comes out, and a step-by-step timeline that highlights the next job. Tap any dish or step for a detailed timing breakdown. Red and gold, made for phones. Also a Christmas dinner timer or cooking rota.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&display=swap">
 <style>
@@ -20,10 +20,18 @@ h1{font-size:clamp(36px,9vw,52px);line-height:1.05;font-weight:800}
 header p{margin-top:6px;font-size:18px}
 #next{margin-top:20px;background:var(--gold);color:#2b0c11;border-radius:14px;padding:14px 16px}
 #next b{display:block;font-size:26px;line-height:1.15;font-weight:800}
-#next ul{margin-top:6px;padding-left:20px}
+#next ul{margin-top:4px;list-style:none}
+summary{cursor:pointer;list-style:none;position:relative;padding-right:32px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:10px;width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open]>summary::after{transform:translateY(5px) rotate(225deg)}
+summary:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.job>summary{padding-block:9px}.job>summary::after{top:15px}
+.bd{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 12px;margin:10px 0 8px;padding:12px 14px;border-radius:12px;background:light-dark(#fff3cf,#4a1a22);color:var(--ink);font-size:16px}
+.bd dt{font-weight:800}.bd dd{margin:0}
 </style>
 <header><div class="in"><h1>Christmas lunch</h1><p>On the table at 2:30pm</p>
-<div id="next" aria-live="polite">First job<b>12:15pm</b><ul><li>Peel and chop the veg</li></ul></div></div></header>
+<div id="next" aria-live="polite">First job<b>11:30am</b><ul><li>Start peeling the potatoes</li></ul></div></div></header>
 
 <style>
 #dishes{margin-top:16px}.dish strong{color:var(--ink);font-weight:700}
@@ -36,59 +44,82 @@ header p{margin-top:6px;font-size:18px}
 .bar i{display:block;height:100%;border-radius:6px;background:light-dark(var(--red),var(--gold))}
 </style>
 <main><section class="in"><h2>Find your dish</h2>
-<p style="color:var(--soft);margin-top:6px">In the order they go in. Each bar runs from 1:00pm to 2:30pm.</p><div id="dishes"></div></section>
+<p style="color:var(--soft);margin-top:6px">In the order they go in. Tap a dish for the full breakdown. Each bar runs from 1:00pm to 2:30pm.</p><div id="dishes"></div></section>
 
 <style>
 .steps{background:var(--track)}
 ol{list-style:none;margin-top:16px}
-ol>li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 10px;border-top:1px solid var(--line)}
+ol>li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:5px 10px;border-top:1px solid var(--line)}
 ol time{font-size:21px;line-height:1.25;font-weight:800}
-ol ul{list-style:none}ol ul li+li{margin-top:6px}
+ol ul{list-style:none}ol time{padding-top:7px}
 .past{opacity:.6}.now{background:var(--gold);color:#2b0c11;border-radius:12px}
 </style>
-<div class="steps"><section class="in"><h2>Step by step</h2><ol id="steps"></ol></section></div>
+<div class="steps"><section class="in"><h2>Step by step</h2><p style="color:var(--soft);margin-top:6px">Tap a job to see how to do it.</p><ol id="steps"></ol></section></div>
 
 </main>
 
 <script>{
 const f=m=>(Math.floor(m/60)+11)%12+1+':'+String(m%60).padStart(2,'0');
-const H=(h,m)=>h*60+m;
-const places=[
-['Oven',[['Roast potatoes','Top shelf. Turn at 1:45',H(13,5),H(14,25)],['Meat stuffing','Bottom shelf',H(13,45),H(14,25)],['Cauliflower cheese','Middle shelf',H(13,50),H(14,25)],['Veggie stuffing','Bottom shelf, next to the meat stuffing',H(13,55),H(14,25)]]],
-['Ninja, drawer 1',[['Chicken breast joint','Then rest in foil until 2:20',H(13,15),H(13,55)],['Pigs in blankets','Goes in once the chicken is out',H(14,0),H(14,25)]]],
-['Ninja, drawer 2',[['Carrots and parsnips','Shake at 2:05',H(13,45),H(14,25)]]],
-['Small air fryer',[['Quorn roast','Then rest in foil until 2:20',H(13,0),H(13,55)],['Veggie pigs in blankets','Goes in after the Quorn roast',H(14,10),H(14,25)]]],
-['Hob or microwave',[['Sprouts','Reheat. Make the gravy at the same time',H(14,15),H(14,25)]]]];
-document.getElementById('dishes').innerHTML=places.flatMap(([p,d])=>d.map(x=>[p,...x])).sort((x,y)=>x[3]-y[3]).map(([p,n,w,a,b])=>`<div class="dish"><div class="top"><b>${n}</b><span>In ${f(a)}, out ${f(b)}</span></div><p><strong>${p}.</strong> ${w}. ${b-a} mins.</p><div class="bar"><i style="margin-left:${(a-780)/.9}%;width:${(b-a)/.9}%"></i></div></div>`).join('');
+const T=t=>{const [h,m]=t.split(':').map(Number);return (h<11?h+12:h)*60+m};
+// detailed breakdown for each dish or job
+const how={
+potatoes:[['11:30','Start peeling. Get two people on it if you can. Drop the peeled potatoes into a big bowl of cold water.'],['12:00','Cut into even, chunky pieces so they cook at the same rate.'],['12:20','Into a large pan, cover with cold salted water and bring to the boil.'],['12:35','Simmer for about 10 mins, until the edges are soft but the middle is still firm.'],['12:45','Drain well, shake the pan to rough up the edges, then leave to steam dry.'],['12:55','Put the roasting tray in the oven with vegetable oil in it.'],['1:05','Carefully add the potatoes to the hot oil, in one layer. Turn to coat. Top shelf.'],['1:45','Turn them over.'],['2:10','Check the colour. If they look pale, turn the oven up.'],['2:25','Out, sprinkle with salt and serve.']],
+quorn:[['12:50','Read the pack and take off any wrapping it says to remove.'],['12:55','Preheat the small air fryer.'],['1:00','Quorn roast in.'],['1:30','Check it. If the outside is browning too fast, cover it loosely with foil, tucked in well.'],['1:50','Check it is hot all the way through.'],['1:55','Out, wrap in foil and leave to rest.'],['2:20','Slice on the veggie board.']],
+chicken:[['1:05','Pat dry, then oil and season. Wash your hands.'],['1:10','Preheat Ninja drawer 1.'],['1:15','Chicken in.'],['1:35','Check it, and turn it if the top is browning fast.'],['1:50','Check the thickest part: 75°C, or piping hot with no pink and clear juices. Give it longer if it needs it.'],['1:55','Out, wrap in foil and leave to rest.'],['2:20','Carve on the meat board.']],
+stuffing:[['1:30','Press into a greased oven dish.'],['1:45','Into the oven, bottom shelf.'],['2:10','Check the top. If it needs browning, swap the middle and bottom shelves.'],['2:20','Check the middle is piping hot with no pink.'],['2:25','Out and serve.']],
+carrots:[['12:00','Peel, then cut into even batons. Cover and set aside.'],['1:35','Toss in a little oil, salt and pepper.'],['1:45','Into Ninja drawer 2.'],['2:05','Give the drawer a good shake.'],['2:20','Check they are soft in the middle and golden at the edges.'],['2:25','Out and serve.']],
+cauli:[['1:30','Take it out of the fridge and remove any lid or film.'],['1:50','Into the oven, middle shelf.'],['2:10','Check the top. If it needs browning, swap the middle and bottom shelves.'],['2:20','Check it is bubbling and hot in the middle.'],['2:25','Out and serve. The dish will be very hot.']],
+vegstuffing:[['1:40','Press into its own greased dish, using a clean spoon.'],['1:55','Into the oven, bottom shelf, next to the meat stuffing.'],['2:10','Check the top. If it needs browning, swap the middle and bottom shelves.'],['2:20','Check it is hot in the middle.'],['2:25','Out and serve with its own spoon.']],
+pigs:[['1:55','Once the chicken is out, carefully tip away any fat in Ninja drawer 1.'],['2:00','Pigs in blankets in, in one layer.'],['2:12','Turn or shake them.'],['2:22','Check one: piping hot, no pink, crisp bacon.'],['2:25','Out and serve.']],
+vegpigs:[['1:55','Quorn roast comes out, so the small air fryer is free.'],['2:10','Veggie pigs in blankets in, in one layer.'],['2:18','Turn or shake them.'],['2:23','Check they are hot in the middle.'],['2:25','Out and serve on their own plate.']],
+sprouts:[['2:10','Get a pan ready for the sprouts and another for the gravy. Boil the kettle.'],['2:15','Sprouts on to reheat with a knob of butter. Start the gravy.'],['2:20','Stir both. Add a splash of water if the sprouts are catching.'],['2:25','Sprouts steaming hot, gravy into jugs. Keep meat and veggie gravy separate.']],
+oven:[['12:45','Set three shelves with room for the potatoes at the top. Preheat to 200°C, or 180°C fan.'],['12:55','Potato tray and oil in.'],['1:05','Potatoes in, top shelf.'],['1:45','Meat stuffing in, bottom shelf.'],['1:50','Cauliflower cheese in, middle shelf.'],['1:55','Veggie stuffing in, bottom shelf.'],['2:10','Check everything. Turn up if pale, swap the lower shelves if needed.'],['2:25','Everything out.']],
+carve:[['2:18','Get out two boards and two knives, one set for meat and one for veggie.'],['2:20','Slice the Quorn roast and carve the chicken.'],['2:25','Onto separate plates, and cover with the foil until everyone sits down.']],
+serve:[['2:20','Serving dishes, spoons and heatproof mats out.'],['2:25','Air fryers first, then the oven. Potatoes last so they stay crisp.'],['2:28','Gravy and sauces to the table.'],['2:30','Eat.']]};
+const bd=k=>`<dl class="bd">${how[k].map(([t,x])=>`<dt>${t}</dt><dd>${x}</dd>`).join('')}</dl>`;
+const dishes=[
+['Quorn roast','quorn','Small air fryer','Then rest in foil until 2:20','1:00','1:55'],
+['Roast potatoes','potatoes','Oven','Top shelf. Start peeling at 11:30','1:05','2:25'],
+['Chicken breast joint','chicken','Ninja, drawer 1','Then rest in foil until 2:20','1:15','1:55'],
+['Meat stuffing','stuffing','Oven','Bottom shelf','1:45','2:25'],
+['Carrots and parsnips','carrots','Ninja, drawer 2','Shake at 2:05','1:45','2:25'],
+['Cauliflower cheese','cauli','Oven','Middle shelf','1:50','2:25'],
+['Veggie stuffing','vegstuffing','Oven','Bottom shelf, next to the meat stuffing','1:55','2:25'],
+['Pigs in blankets','pigs','Ninja, drawer 1','Goes in once the chicken is out','2:00','2:25'],
+['Veggie pigs in blankets','vegpigs','Small air fryer','Goes in after the Quorn roast','2:10','2:25'],
+['Sprouts','sprouts','Hob or microwave','Reheat. Make the gravy at the same time','2:15','2:25']];
+document.getElementById('dishes').innerHTML=dishes.map(([n,k,p,w,a,b])=>`<details class="dish"><summary><div class="top"><b>${n}</b><span>In ${a}, out ${b}</span></div><p><strong>${p}.</strong> ${w}. ${T(b)-T(a)} mins.</p><div class="bar"><i style="margin-left:${(T(a)-780)/.9}%;width:${(T(b)-T(a))/.9}%"></i></div></summary>${bd(k)}</details>`).join('');
 const steps=[
-[H(12,15),'Peel and chop the veg'],
-[H(12,35),'Parboil the potatoes for about 10 mins, then drain and steam dry'],
-[H(12,45),'Set the three oven shelves, then preheat the oven'],
-[H(12,55),'Potato tray and oil into the oven to heat up'],
-[H(13,0),'Quorn roast into the small air fryer'],
-[H(13,5),'Potatoes into the oven, top shelf'],
-[H(13,15),'Chicken into Ninja drawer 1'],
-[H(13,45),'Meat stuffing into the oven, bottom shelf','Turn the potatoes','Carrots and parsnips into Ninja drawer 2'],
-[H(13,50),'Cauliflower cheese into the oven, middle shelf'],
-[H(13,55),'Veggie stuffing into the oven, bottom shelf','Chicken and Quorn roast out. Wrap each in foil to rest'],
-[H(14,0),'Pigs in blankets into Ninja drawer 1'],
-[H(14,5),'Shake the carrots and parsnips'],
-[H(14,10),'Veggie pigs in blankets into the small air fryer','Check the oven. Swap the middle and bottom shelves if they need browning'],
-[H(14,15),'Sprouts and gravy on'],
-[H(14,20),'Carve the chicken and Quorn roast on separate boards'],
-[H(14,25),'Everything out and into serving dishes'],
-[H(14,30),'Sit down and eat']];
-const li=s=>s.slice(1).map(t=>`<li>${t}</li>`).join('');
+['11:30',['Start peeling the potatoes','potatoes']],
+['12:00',['Cut up the potatoes','potatoes'],['Peel and chop the carrots and parsnips','carrots']],
+['12:20',['Potatoes on to boil','potatoes']],
+['12:35',['Potatoes boiling: simmer for 10 mins','potatoes']],
+['12:45',['Drain the potatoes and steam dry','potatoes'],['Set the oven shelves and preheat','oven']],
+['12:55',['Potato tray and oil into the oven','potatoes']],
+['1:00',['Quorn roast into the small air fryer','quorn']],
+['1:05',['Potatoes into the oven, top shelf','potatoes']],
+['1:15',['Chicken into Ninja drawer 1','chicken']],
+['1:45',['Meat stuffing into the oven, bottom shelf','stuffing'],['Turn the potatoes','potatoes'],['Carrots and parsnips into Ninja drawer 2','carrots']],
+['1:50',['Cauliflower cheese into the oven, middle shelf','cauli']],
+['1:55',['Veggie stuffing into the oven, bottom shelf','vegstuffing'],['Chicken out, wrap in foil','chicken'],['Quorn roast out, wrap in foil','quorn']],
+['2:00',['Pigs in blankets into Ninja drawer 1','pigs']],
+['2:05',['Shake the carrots and parsnips','carrots']],
+['2:10',['Veggie pigs in blankets into the small air fryer','vegpigs'],['Check everything in the oven','oven']],
+['2:15',['Sprouts and gravy on','sprouts']],
+['2:20',['Carve the chicken and Quorn roast','carve']],
+['2:25',['Everything out and into serving dishes','serve']],
+['2:30',['Sit down and eat','serve']]];
+const li=s=>s.slice(1).map(([t,k])=>`<li><details class="job"><summary>${t}</summary>${bd(k)}</details></li>`).join('');
 const ol=document.getElementById('steps'),nx=document.getElementById('next');
-ol.innerHTML=steps.map(s=>`<li><time>${f(s[0])}</time><ul>${li(s)}</ul></li>`).join('');
+ol.innerHTML=steps.map(s=>`<li><time>${s[0]}</time><ul>${li(s)}</ul></li>`).join('');
 let last='';
 const tick=()=>{
  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
  const day=p.year+p.month+p.day,m=day<'20261225'?0:day>'20261225'?9999:p.hour*60+ +p.minute;
  // a job stays current for two minutes after its start time
- const i=steps.findIndex(s=>s[0]+2>=m);
+ const i=steps.findIndex(s=>T(s[0])+2>=m);
  [...ol.children].forEach((e,k)=>{e.className=i<0||k<i?'past':k===i?'now':''});
- const s=steps[i],h=s?`${m>=s[0]?'Do this now':i?'Next job':'First job'}<b>${f(s[0])}pm</b><ul>${li(s)}</ul>`:'<b>Lunch is served</b>Merry Christmas!';
+ const s=steps[i],h=s?`${m>=T(s[0])?'Do this now':i?'Next job':'First job'}<b>${s[0]}${T(s[0])<720?'am':'pm'}</b><ul>${li(s)}</ul>`:'<b>Lunch is served</b>Merry Christmas!';
  if(h!==last)nx.innerHTML=last=h;
 };
 tick();setInterval(tick,10000);document.addEventListener('visibilitychange',tick);
