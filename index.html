@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Christmas lunch plan</title>
+<meta name="claude:search" content="A Christmas lunch cooking schedule for a 2:30pm meal. Shows which dish goes in the oven, Ninja or small air fryer, when it goes in and comes out, and a step-by-step timeline that highlights the next job. Red and gold, made for phones. Also a Christmas dinner timer or cooking rota.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#210a0e);--ink:light-dark(#2b0c11,#fff1e6);--soft:light-dark(#6d474c,#d9b5b0);--line:light-dark(#ecd9d7,#4b2027);--red:#a3132b;--gold:#ffc845;--track:light-dark(#f8eceb,#351219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Gabarito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+.in{max-width:760px;margin:auto;padding:28px 16px}
+h2{font-size:28px;line-height:1.1;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff}
+h1{font-size:clamp(36px,9vw,52px);line-height:1.05;font-weight:800}
+header p{margin-top:6px;font-size:18px}
+#next{margin-top:20px;background:var(--gold);color:#2b0c11;border-radius:14px;padding:14px 16px}
+#next b{display:block;font-size:26px;line-height:1.15;font-weight:800}
+#next ul{margin-top:6px;padding-left:20px}
+</style>
+<header><div class="in"><h1>Christmas lunch</h1><p>On the table at 2:30pm</p>
+<div id="next" aria-live="polite">First job<b>12:15pm</b><ul><li>Peel and chop the veg</li></ul></div></div></header>
+
+<style>
+#dishes{margin-top:16px}.dish strong{color:var(--ink);font-weight:700}
+.dish{padding:10px 0;border-top:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.top b{font-size:18px;font-weight:700}
+.top span{font-weight:700;white-space:nowrap}
+.dish p{color:var(--soft);font-size:15px}
+.bar{height:12px;border-radius:6px;background:var(--track);margin-top:7px}
+.bar i{display:block;height:100%;border-radius:6px;background:light-dark(var(--red),var(--gold))}
+</style>
+<main><section class="in"><h2>Find your dish</h2>
+<p style="color:var(--soft);margin-top:6px">In the order they go in. Each bar runs from 1:00pm to 2:30pm.</p><div id="dishes"></div></section>
+
+<style>
+.steps{background:var(--track)}
+ol{list-style:none;margin-top:16px}
+ol>li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 10px;border-top:1px solid var(--line)}
+ol time{font-size:21px;line-height:1.25;font-weight:800}
+ol ul{list-style:none}ol ul li+li{margin-top:6px}
+.past{opacity:.6}.now{background:var(--gold);color:#2b0c11;border-radius:12px}
+</style>
+<div class="steps"><section class="in"><h2>Step by step</h2><ol id="steps"></ol></section></div>
+
+</main>
+
+<script>{
+const f=m=>(Math.floor(m/60)+11)%12+1+':'+String(m%60).padStart(2,'0');
+const H=(h,m)=>h*60+m;
+const places=[
+['Oven',[['Roast potatoes','Top shelf. Turn at 1:45',H(13,5),H(14,25)],['Meat stuffing','Bottom shelf',H(13,45),H(14,25)],['Cauliflower cheese','Middle shelf',H(13,50),H(14,25)],['Veggie stuffing','Bottom shelf, next to the meat stuffing',H(13,55),H(14,25)]]],
+['Ninja, drawer 1',[['Chicken breast joint','Then rest in foil until 2:20',H(13,15),H(13,55)],['Pigs in blankets','Goes in once the chicken is out',H(14,0),H(14,25)]]],
+['Ninja, drawer 2',[['Carrots and parsnips','Shake at 2:05',H(13,45),H(14,25)]]],
+['Small air fryer',[['Quorn roast','Then rest in foil until 2:20',H(13,0),H(13,55)],['Veggie pigs in blankets','Goes in after the Quorn roast',H(14,10),H(14,25)]]],
+['Hob or microwave',[['Sprouts','Reheat. Make the gravy at the same time',H(14,15),H(14,25)]]]];
+document.getElementById('dishes').innerHTML=places.flatMap(([p,d])=>d.map(x=>[p,...x])).sort((x,y)=>x[3]-y[3]).map(([p,n,w,a,b])=>`<div class="dish"><div class="top"><b>${n}</b><span>In ${f(a)}, out ${f(b)}</span></div><p><strong>${p}.</strong> ${w}. ${b-a} mins.</p><div class="bar"><i style="margin-left:${(a-780)/.9}%;width:${(b-a)/.9}%"></i></div></div>`).join('');
+const steps=[
+[H(12,15),'Peel and chop the veg'],
+[H(12,35),'Parboil the potatoes for about 10 mins, then drain and steam dry'],
+[H(12,45),'Set the three oven shelves, then preheat the oven'],
+[H(12,55),'Potato tray and oil into the oven to heat up'],
+[H(13,0),'Quorn roast into the small air fryer'],
+[H(13,5),'Potatoes into the oven, top shelf'],
+[H(13,15),'Chicken into Ninja drawer 1'],
+[H(13,45),'Meat stuffing into the oven, bottom shelf','Turn the potatoes','Carrots and parsnips into Ninja drawer 2'],
+[H(13,50),'Cauliflower cheese into the oven, middle shelf'],
+[H(13,55),'Veggie stuffing into the oven, bottom shelf','Chicken and Quorn roast out. Wrap each in foil to rest'],
+[H(14,0),'Pigs in blankets into Ninja drawer 1'],
+[H(14,5),'Shake the carrots and parsnips'],
+[H(14,10),'Veggie pigs in blankets into the small air fryer','Check the oven. Swap the middle and bottom shelves if they need browning'],
+[H(14,15),'Sprouts and gravy on'],
+[H(14,20),'Carve the chicken and Quorn roast on separate boards'],
+[H(14,25),'Everything out and into serving dishes'],
+[H(14,30),'Sit down and eat']];
+const li=s=>s.slice(1).map(t=>`<li>${t}</li>`).join('');
+const ol=document.getElementById('steps'),nx=document.getElementById('next');
+ol.innerHTML=steps.map(s=>`<li><time>${f(s[0])}</time><ul>${li(s)}</ul></li>`).join('');
+let last='';
+const tick=()=>{
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const day=p.year+p.month+p.day,m=day<'20261225'?0:day>'20261225'?9999:p.hour*60+ +p.minute;
+ // a job stays current for two minutes after its start time
+ const i=steps.findIndex(s=>s[0]+2>=m);
+ [...ol.children].forEach((e,k)=>{e.className=i<0||k<i?'past':k===i?'now':''});
+ const s=steps[i],h=s?`${m>=s[0]?'Do this now':i?'Next job':'First job'}<b>${f(s[0])}pm</b><ul>${li(s)}</ul>`:'<b>Lunch is served</b>Merry Christmas!';
+ if(h!==last)nx.innerHTML=last=h;
+};
+tick();setInterval(tick,10000);document.addEventListener('visibilitychange',tick);
+}</script></body></html>
